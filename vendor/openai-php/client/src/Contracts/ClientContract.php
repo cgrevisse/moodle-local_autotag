@@ -2,11 +2,15 @@
 
 namespace OpenAI\Contracts;
 
+use OpenAI\Contracts\Resources\AgentsContract;
 use OpenAI\Contracts\Resources\AssistantsContract;
 use OpenAI\Contracts\Resources\AudioContract;
 use OpenAI\Contracts\Resources\BatchesContract;
 use OpenAI\Contracts\Resources\ChatContract;
 use OpenAI\Contracts\Resources\CompletionsContract;
+use OpenAI\Contracts\Resources\ContainersContract;
+use OpenAI\Contracts\Resources\ConversationsContract;
+use OpenAI\Contracts\Resources\DecisionsContract;
 use OpenAI\Contracts\Resources\EditsContract;
 use OpenAI\Contracts\Resources\EmbeddingsContract;
 use OpenAI\Contracts\Resources\FilesContract;
@@ -17,7 +21,9 @@ use OpenAI\Contracts\Resources\ModelsContract;
 use OpenAI\Contracts\Resources\ModerationsContract;
 use OpenAI\Contracts\Resources\RealtimeContract;
 use OpenAI\Contracts\Resources\ResponsesContract;
+use OpenAI\Contracts\Resources\SkillsContract;
 use OpenAI\Contracts\Resources\ThreadsContract;
+use OpenAI\Contracts\Resources\VaultsContract;
 use OpenAI\Contracts\Resources\VectorStoresContract;
 
 interface ClientContract
@@ -38,6 +44,13 @@ interface ClientContract
     public function responses(): ResponsesContract;
 
     /**
+     * Create and manage conversations to store and retrieve conversation state across Response API calls.
+     *
+     * @see https://platform.openai.com/docs/api-reference/conversations
+     */
+    public function conversations(): ConversationsContract;
+
+    /**
      * Communicate with a GPT-4o class model in real time using WebRTC or WebSockets. Supports text and audio inputs and outputs, along with audio transcriptions.
      *
      * @see https://platform.openai.com/docs/api-reference/realtime-sessions
@@ -50,6 +63,41 @@ interface ClientContract
      * @see https://platform.openai.com/docs/api-reference/chat
      */
     public function chat(): ChatContract;
+
+    /**
+     * Create and manage containers for use with the Code Interpreter tool.
+     *
+     * @see https://platform.openai.com/docs/api-reference/containers
+     */
+    public function containers(): ContainersContract;
+
+    /**
+     * Create and manage skills for use with the Responses API shell tools.
+     *
+     * @see https://developers.openai.com/api/reference/resources/skills
+     */
+    public function skills(): SkillsContract;
+
+    /**
+     * Create and manage reusable agents.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents
+     */
+    public function agents(): AgentsContract;
+
+    /**
+     * Store credentials for MCP servers and OpenAI-hosted environments.
+     *
+     * @see https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/vaults
+     */
+    public function vaults(): VaultsContract;
+
+    /**
+     * Evaluate text, images, or both against a list of questions.
+     *
+     * @see https://developers.openai.com/api/docs/guides/decisions
+     */
+    public function decisions(): DecisionsContract;
 
     /**
      * Get a vector representation of a given input that can be easily consumed by machine learning models and algorithms.
@@ -122,6 +170,8 @@ interface ClientContract
      * Build assistants that can call models and use tools to perform tasks.
      *
      * @see https://platform.openai.com/docs/api-reference/assistants
+     * @deprecated OpenAI has deprecated this endpoint and will stop working by August 26, 2026.
+     * https://platform.openai.com/docs/guides/migrate-to-responses#assistants-api
      */
     public function assistants(): AssistantsContract;
 
@@ -129,6 +179,8 @@ interface ClientContract
      * Create threads that assistants can interact with.
      *
      * @see https://platform.openai.com/docs/api-reference/threads
+     * @deprecated OpenAI has deprecated this endpoint and will stop working by August 26, 2026.
+     * https://platform.openai.com/docs/guides/migrate-to-responses#assistants-api
      */
     public function threads(): ThreadsContract;
 
