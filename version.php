@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_autotag';
-$plugin->release = '0.2.1';
-$plugin->version = 2026090900;
-$plugin->requires = 2022112800;
-$plugin->maturity = MATURITY_BETA;
+$plugin->release = '1.0.0';
+$plugin->version = 2026120900;
+$plugin->requires = 2024100700;
+$plugin->maturity = MATURITY_STABLE;

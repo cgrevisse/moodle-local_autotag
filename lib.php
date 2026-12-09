@@ -22,6 +22,71 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+define('LOCAL_AUTOTAG_API_OPENAI', 1);
+define('LOCAL_AUTOTAG_API_BEDROCK', 2);
+
+/**
+ * Returns array of APIs
+ *
+ * @return array
+ */
+function local_autotag_get_apis() {
+    return [
+        LOCAL_AUTOTAG_API_OPENAI => get_string('openai', 'local_autotag'),
+        LOCAL_AUTOTAG_API_BEDROCK => get_string('bedrock', 'local_autotag'),
+    ];
+}
+
+/**
+ * Checks the API configuration based on the site-wide settings, or throws an exception if it is invalid or missing.
+ *
+ * @throws \Exception If the configuration is invalid or missing
+ */
+function local_autotag_require_valid_settings() {
+    $api = get_config('local_autotag', 'api');
+    $apikey = get_config('local_autotag', 'apikey');
+    $model = get_config('local_autotag', 'model');
+    $region = get_config('local_autotag', 'region');
+
+    if (empty($apikey)) {
+        throw new \Exception(get_string('noapikey', 'local_autotag'));
+    }
+
+    if (empty($model)) {
+        throw new \Exception(get_string('nomodel', 'local_autotag'));
+    }
+
+    if ($api == LOCAL_AUTOTAG_API_BEDROCK && empty($region)) {
+        throw new \Exception(get_string('noregion', 'local_autotag'));
+    }
+}
+
+/**
+ * Initializes the OpenAI client according to the site-wide settings and returns both the client and the model.
+ *
+ * @return stdClass The initialized client and the model
+ */
+function local_autotag_get_api_configuration() {
+    $api = get_config('local_autotag', 'api');
+    $apikey = get_config('local_autotag', 'apikey');
+    $model = get_config('local_autotag', 'model');
+    $region = get_config('local_autotag', 'region');
+
+    // Initialize OpenAI client.
+    $clientfactory = \OpenAI::factory()->withApiKey($apikey);
+
+    if ($api == LOCAL_AUTOTAG_API_BEDROCK) {
+        $uri = "https://bedrock-mantle." . $region . ".api.aws/openai/v1";
+        $clientfactory = $clientfactory->withBaseUri($uri);
+    }
+
+    $client = $clientfactory->withHttpClient(new \GuzzleHttp\Client(['timeout' => 600]))->make();
+
+    return (object) [
+        "client" => $client,
+        "model" => $model,
+    ];
+}
 
 /**
  * Add the AutoTag button to the add/edit resource page

@@ -2,7 +2,7 @@
 
 The AutoTag plugin enables teachers to get a list of suggested tags for resources. The corresponding files are passed through an LLM such as GPT to identify possible tags. This helps teachers to tag resources more quickly, which can be beneficial for them as well as their students (e.g., for using the official Tags block).
 
-An [OpenAI API key](https://platform.openai.com) is required to use this plugin. Site administrators can set the key in the settings page of the plugin.
+An API key is required to be able to use this plugin, either from [OpenAI](https://platform.openai.com) or Amazon Bedrock Mantle. Site administrators can set the key in the settings page of the plugin.
 
 ## Installing via uploaded ZIP file ##
 

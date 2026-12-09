@@ -26,12 +26,26 @@
 defined('MOODLE_INTERNAL') || die();
 
 
+$string['api'] = 'API';
+$string['apikey'] = 'API key';
+$string['apikey_help'] = 'Create a key at <a href="https://platform.openai.com/api-keys" target="_blank">https://platform.openai.com/api-keys</a> or on the Amazon Bedrock console.';
 $string['autotagbutton'] = 'Launch AutoTag';
 $string['autotagbutton_help'] = 'Will send your file to OpenAI and will return the tags suggested by GPT.';
-$string['noopenaiapikeyset'] = 'No OpenAI API key provided.';
-$string['onlypdffiles'] = 'Only PDF files are currently supported.';
-$string['openaiapikey'] = 'OpenAI API key';
-$string['openaiapikey_help'] = 'To be created at <a href="https://platform.openai.com/api-keys" target="_blank">https://platform.openai.com/api-keys</a>.';
+
+$string['bedrock'] = 'Amazon Bedrock Mantle';
+
+$string['model'] = 'Model';
+$string['model_help'] = 'The Large Language Model (LLM) to be used.';
+
+$string['noapikey'] = 'You need to set an API key.';
+$string['nomodel'] = 'You need to set a model.';
+$string['noregion'] = 'When using Amazon Bedrock Mantle, you need to set a region.';
+
+$string['openai'] = 'OpenAI';
+
 $string['parsingerror'] = 'Error while parsing the generated tags.';
 $string['pluginname'] = 'AutoTag';
 $string['privacy:metadata'] = 'The AutoTag plugin does not store any personal data.';
+
+$string['region'] = 'Region';
+$string['region_help'] = 'Only necessary if the model is called through Amazon Bedrock Mantle. The region determines which models are available.';

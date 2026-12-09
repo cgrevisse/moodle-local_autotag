@@ -69,33 +69,24 @@ class tag_resource extends external_api {
         // Get file info for resource.
         $fileinfo = local_autotag_get_fileinfo_for_resource($params['resourceid']);
 
-        // Currently only PDF files are supported.
-        if ($fileinfo->extension != 'pdf') {
-            throw new \Exception(get_string('onlypdffiles', 'local_autotag'));
-        }
+        // Check for correct LLM API settings.
+        local_autotag_require_valid_settings();
 
-        // Get OpenAI API key from plugin settings.
-        $openaiapikey = get_config('local_autotag', 'openaiapikey');
-
-        if (empty($openaiapikey)) {
-            throw new \Exception(get_string('noopenaiapikeyset', 'local_autotag'));
-        }
-
-        // Initialize OpenAI client.
-        $client = \OpenAI::factory()
-            ->withApiKey($openaiapikey)
-            ->withHttpClient(new \GuzzleHttp\Client(['timeout' => 600]))
-            ->make();
+        // Get API configuration.
+        $apiconfig = local_autotag_get_api_configuration();
+        $client = $apiconfig->client;
+        $model = $apiconfig->model;
 
         // Get file content.
         $file = $fileinfo->path;
         $fp = fopen($file, "rb");
         $binary = fread($fp, filesize($file));
         $b64 = base64_encode($binary);
+        $mimetype = mime_content_type($file);
 
         // Call OpenAI to get tags.
         $response = $client->responses()->create([
-            'model' => 'gpt-6-astra',
+            'model' => $model,
             'input' => [
                 [
                     'role' => 'system',
@@ -108,11 +99,12 @@ class tag_resource extends external_api {
                         [
                             'type' => 'input_file',
                             'filename' => $fileinfo->name,
-                            'file_data' => 'data:application/pdf;base64,' . $b64,
+                            'file_data' => 'data:' . $mimetype . ';base64,' . $b64,
                         ],
                     ],
                 ],
             ],
+            'store' => false,
             'text' => [
                 "format" => [
                     'type' => 'json_schema',

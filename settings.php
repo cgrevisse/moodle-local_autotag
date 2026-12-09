@@ -25,15 +25,43 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+require_once($CFG->dirroot . '/local/autotag/lib.php');
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_autotag', get_string('pluginname', 'local_autotag'));
     $ADMIN->add('localplugins', $settings);
 
     if ($ADMIN->fulltree) {
+        // API (OpenAI or Bedrock Mantle).
+        $settings->add(new admin_setting_configselect(
+            'local_autotag/api',
+            get_string('api', 'local_autotag'),
+            '',
+            LOCAL_AUTOTAG_API_OPENAI,
+            local_autotag_get_apis()
+        ));
+
+        // API Key.
         $settings->add(new admin_setting_configpasswordunmask(
-            'local_autotag/openaiapikey',
-            get_string('openaiapikey', 'local_autotag'),
-            get_string('openaiapikey_help', 'local_autotag'),
+            'local_autotag/apikey',
+            get_string('apikey', 'local_autotag'),
+            get_string('apikey_help', 'local_autotag'),
+            '',
+        ));
+
+        // Model.
+        $settings->add(new admin_setting_configtext(
+            'local_autotag/model',
+            get_string('model', 'local_autotag'),
+            get_string('model_help', 'local_autotag'),
+            'gpt-6.2-sol',
+        ));
+
+        // Region.
+        $settings->add(new admin_setting_configtext(
+            'local_autotag/region',
+            get_string('region', 'local_autotag'),
+            get_string('region_help', 'local_autotag'),
             '',
         ));
     }
